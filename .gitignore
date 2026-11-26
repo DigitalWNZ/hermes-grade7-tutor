@@ -1,0 +1,12 @@
+# 严禁提交任何密钥、凭证、数据库或临时二维码
+.env
+*.env
+*credentials*.json
+*token*.json
+*.db
+*.sqlite
+*.tar.gz
+weixin_qr*.png
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,14 @@
+# Hermes Agent 配置模板（初一微信学习助手 - Google Cloud Vertex AI 版）
+# 部署路径：~/.hermes/config.yaml
+
+model:
+  provider: "vertex"
+  default: "google/gemini-4-neon"
+
+vertex:
+  # 可按需切换为 cloud-llm-preview1 或 gcr-evalution-hub
+  project_id: "cloud-llm-preview1"
+  region: "global"
+
+# 如需配置语音转写，默认交由 grade7-tutor 技能中的 Vertex AI (gemini-4-neon) 脚本处理，
+# 保证全程仅使用 Google Cloud API（无需 OpenAI/Groq 等第三方 Key）。
