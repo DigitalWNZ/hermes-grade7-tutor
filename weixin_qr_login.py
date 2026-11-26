@@ -64,7 +64,11 @@ def update_env(env_path: Path, updates: dict[str, str]) -> None:
 
 async def main() -> None:
     out_png = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/weixin_qr.png")
-    hermes_home = str(Path.home() / ".hermes")
+    profile_name = sys.argv[2] if len(sys.argv) > 2 else "default"
+    if profile_name and profile_name != "default":
+        hermes_home = str(Path.home() / ".hermes" / "profiles" / profile_name)
+    else:
+        hermes_home = str(Path.home() / ".hermes")
 
     from plugins.platforms.weixin import adapter as wx
 
